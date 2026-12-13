@@ -16,12 +16,11 @@
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.3",
     "java": ">=25",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "fixedminecraft": ">=26.3-v4"
   },
   "mixins": [
-    {
-      "config": "balanced_backpacks.client.mixins.json",
-      "environment": "client"
-    }
+    { "config": "balanced_backpacks.mixins.json", "environment": "*" },
+    { "config": "balanced_backpacks.client.mixins.json", "environment": "client" }
   ]
 }

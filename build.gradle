@@ -4,31 +4,36 @@ plugins {
 }
 
 repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
+	maven {
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 loom {
-	splitEnvironmentSourceSets()
+    splitEnvironmentSourceSets()
 
-	mods {
-		"balanced_backpacks" {
-			sourceSet sourceSets.main
-			sourceSet sourceSets.client
+    mods {
+        "balanced_backpacks" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+
+    runs.configureEach {
+		if (name == "datagen") {
+			vmArg "-Dfabric.debug.disableModIds=fixedminecraft"
 		}
 	}
 }
 
 dependencies {
-	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
-	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "maven.modrinth:jabs-fixed-minecraft:26.3-v4"
 }
 
 processResources {
@@ -79,6 +84,23 @@ tasks.named("runClient") {
 
 tasks.named("sourcesJar") {
     dependsOn("runDatagen")
+}
+
+tasks.named("runDatagen") {
+	def config = file("run/datagen/config/fabric_loader_dependencies.json")
+    doFirst {
+        config.parentFile.mkdirs()
+        config.text = '''{
+            "version": 1,
+            "overrides": {
+                "balanced_backpacks": {
+                    "-depends": {
+                        "fixedminecraft": ""
+                    }
+                }
+            }
+        }'''
+    }
 }
 
 // configure the maven publication

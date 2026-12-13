@@ -5,6 +5,7 @@ import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import dev.jyx.mc.balancedbackpacks.inventory.StorageLogic;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 
@@ -15,8 +16,8 @@ public class BBMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		StorageLogic.initialize();
 		BBComponents.initialize();
-		BBStorage.initialize();
 		BBItems.initialize();
 		LOGGER.info("Balanced Backpacks initialized.");
 	}

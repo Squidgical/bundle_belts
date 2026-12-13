@@ -61,7 +61,6 @@ public class BBRecipeProvider extends FabricRecipeProvider {
                                 Map.<Character, Ingredient>ofEntries(
                                     Map.entry('~', Ingredient.of(Items.TWISTING_VINES)),
                                     Map.entry('#', Ingredient.of(Items.LEATHER)),
-                                    // todo: need a component - is there a builtin?
                                     Map.entry('.', Ingredient.of(nugget)),
                                     Map.entry('W', Ingredient.of(wool))
                                 )

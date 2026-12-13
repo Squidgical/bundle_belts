@@ -62,15 +62,16 @@ What's left
     - [ ] make the texture look like a backpack
     - [ ] add dye coloring textures
   - [ ] Behavior
-    - [ ] extend player inventory with dynamically placed backpack contents UI widget(s)
-    - [ ] implement basic storage functionality
+    - [x] extend player inventory with dynamically placed backpack contents UI widget(s)
+    - [x] implement basic storage functionality
     - [ ] prevent item from being unequipped when storage is not empty (virtual curse of binding)
-    - [ ] implement 'special' storage area for potions (dynamic slots like a bundle, permits 64
-          potions total)
-    - [ ] second 'special' storage area for enchanted books (a bundle-like expanding storage w/
-          capacity for 8 books total, enchanted books only)
-    - [ ] implement map book slot + integration with world map view (predicate on Jab's Fixed being
-          installed)
+    - [ ] hide storage UI when backpack not equipped
+    - [ ] implement storage area for potions (dynamic slots like a bundle, permits 16 potions total)
+    - [ ] second storage area for enchanted books (dynamic slots like a bundle, permits 16 enchanted
+          books total)
+    - [x] implement compass/recovery compass slot
+    - [x] implement clock slot
+    - [x] implement map book slot
 - [ ] Bundle Belt
   - [ ] Existence
     - [ ] register item
