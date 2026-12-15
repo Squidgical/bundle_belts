@@ -72,20 +72,27 @@ What's left
     - [x] implement compass/recovery compass slot
     - [x] implement clock slot
     - [x] implement map book slot
+    - [ ] implement on death behavior: drop all items in storage (use native hook to ensure curse of
+          vanishing compatibility)
+      - should there be an 'echo backpack' which stays in the inventory?
+        - should it retain all storage content, or only some? none?
+        - how should it interact with curse of vanishing items in storage?
+    - [ ] make bundle provide armor equal to iron chestplate, only for attacks from behind
+    - [ ] instead of item durability, have an X% chance to drop an item out of the backpack storage
 - [ ] Bundle Belt
-  - [ ] Existence
-    - [ ] register item
-    - [ ] enable equipping in leggings slot
-    - [ ] define crafting recipe (gate behind access to gold)
-    - [ ] gamerule gate the recipe, default on
+  - [x] Existence
+    - [x] register item
+    - [x] enable equipping in legs slot
+    - [x] define crafting recipe
   - [ ] Appearance
     - [ ] create belt model & texture
-    - [ ] create 3D bundle models & textures (4 levels of fullness)
-    - [ ] dynamic addition of bundles to belt based on belt storage use
+    - [ ] dynamic addition of bundle items to belt model based on belt storage use
   - [ ] Behavior
-    - [ ] extend player inventory with dynamically placed belt contents UI widget (below hotbar?)
-    - [ ] implement bundle-only slots (6? 8?)
+    - [x] extend player inventory with dynamically placed belt contents UI widget
+    - [x] implement bundle-only slots (9)
     - [ ] prevent item from being unequipped when storage is not empty (virtual curse of binding)
+    - [ ] implement on death behavior: drop all items in storage (use native hook to ensure curse of
+          vanishing compatibility)
 - [ ] Tool Belt
   - slots hold tools
   - has an auto-swap functionality

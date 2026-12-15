@@ -2,17 +2,16 @@ package dev.jyx.mc.balancedbackpacks.inventory;
 
 import org.jspecify.annotations.Nullable;
 
-import net.minecraft.world.Container;
-import net.minecraft.world.entity.player.Player;
+import dev.jyx.mc.balancedbackpacks.inventory.CustomStorage.CustomStorageContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public class BackpackSlot extends Slot {
-    private final Player owner;
+    public final CustomStorageContainer container;
 
-    public BackpackSlot(Player owner, Container container, int slot, int x, int y) {
+    public BackpackSlot(CustomStorageContainer container, int slot, int x, int y) {
         super(container, slot, x, y);
-        this.owner = owner;
+        this.container = container;
     }
 
     @Override
@@ -29,7 +28,6 @@ public class BackpackSlot extends Slot {
 
     @Override
     public boolean isActive() {
-        return true;
-        // return owner.getItemBySlot(EquipmentSlot.CHEST).is(BBItems.BACKPACK);
+        return container.isActive();
     }
 }

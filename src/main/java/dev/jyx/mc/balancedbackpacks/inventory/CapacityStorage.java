@@ -6,11 +6,12 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import dev.jyx.mc.balancedbackpacks.BBItems;
 import dev.jyx.mc.balancedbackpacks.util.BB;
 import dev.jyx.mc.balancedbackpacks.util.NullSafeList;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.world.Clearable;
-import net.minecraft.world.Container;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -36,7 +37,7 @@ public class CapacityStorage extends CustomStorage implements Clearable {
     }
 
     @Override
-    public ItemStack getStack(int slot) {
+    public ItemStack peekStack(int slot) {
         return contents.get(slot).copy();
     }
 
@@ -118,19 +119,22 @@ public class CapacityStorage extends CustomStorage implements Clearable {
 
     private @Nullable CapacityStorageContainer container;
 
-    public CapacityStorageContainer getContainer() {
+    @Override
+    public CapacityStorageContainer getContainer(Player owner) {
         if (container == null) {
-            container = new CapacityStorageContainer(this);
+            container = new CapacityStorageContainer(this, owner);
             return container;
         }
         return container;
     }
 
-    public class CapacityStorageContainer implements Container {
+    public class CapacityStorageContainer implements CustomStorageContainer {
         private final CapacityStorage storage;
+        private final Player owner;
 
-        private CapacityStorageContainer(CapacityStorage storage) {
+        private CapacityStorageContainer(CapacityStorage storage, Player owner) {
             this.storage = storage;
+            this.owner = owner;
         }
 
         @Override
@@ -145,7 +149,7 @@ public class CapacityStorage extends CustomStorage implements Clearable {
 
         @Override
         public ItemStack getItem(int slot) {
-            return storage.getStack(slot);
+            return contents.get(slot);
         }
 
         @Override
@@ -184,6 +188,16 @@ public class CapacityStorage extends CustomStorage implements Clearable {
         @Override
         public int getMaxStackSize() {
             return maxCapacity - totalCount();
+        }
+
+        @Override
+        public boolean canPlaceItem(int slot, ItemStack stack) {
+            return storage.canInsert(stack);
+        }
+
+        @Override
+        public boolean isActive() {
+            return owner.getItemBySlot(EquipmentSlot.CHEST).is(BBItems.BACKPACK);
         }
     }
 }

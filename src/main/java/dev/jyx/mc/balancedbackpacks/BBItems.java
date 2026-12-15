@@ -4,6 +4,7 @@ import java.util.Objects;
 import java.util.function.Function;
 
 import dev.jyx.mc.balancedbackpacks.items.Backpack;
+import dev.jyx.mc.balancedbackpacks.items.BundleBelt;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,7 +17,10 @@ import net.minecraft.world.item.Item;
 public class BBItems {
     public static void initialize() {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
-            .register((creativeTab) -> creativeTab.accept(BBItems.BACKPACK));
+            .register((creativeTab) -> {
+                creativeTab.accept(BBItems.BACKPACK);
+                creativeTab.accept(BBItems.BUNDLE_BELT);
+            });
     }
 
     public static Item register(
@@ -33,5 +37,10 @@ public class BBItems {
         BBItemIds.BACKPACK,
         Backpack::new,
         new Item.Properties().stacksTo(1).equippable(EquipmentSlot.CHEST)
+    );
+    public static final Item BUNDLE_BELT = register(
+        BBItemIds.BUNDLE_BELT,
+        BundleBelt::new,
+        new Item.Properties().stacksTo(1).equippable(EquipmentSlot.LEGS)
     );
 }

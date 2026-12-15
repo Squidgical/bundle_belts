@@ -6,11 +6,12 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import dev.jyx.mc.balancedbackpacks.BBItems;
 import dev.jyx.mc.balancedbackpacks.util.BB;
 import dev.jyx.mc.balancedbackpacks.util.FixedList;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.world.Clearable;
-import net.minecraft.world.Container;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -40,7 +41,7 @@ public class SizedStorage extends CustomStorage implements Clearable {
     }
 
     @Override
-    public ItemStack getStack(int slot) {
+    public ItemStack peekStack(int slot) {
         return contents.get(slot).copy();
     }
 
@@ -137,19 +138,22 @@ public class SizedStorage extends CustomStorage implements Clearable {
 
     private @Nullable SizedStorageContainer container;
 
-    public SizedStorageContainer getContainer() {
+    @Override
+    public SizedStorageContainer getContainer(Player owner) {
         if (container == null) {
-            container = new SizedStorageContainer(this);
+            container = new SizedStorageContainer(this, owner);
             return container;
         }
         return container;
     }
 
-    public class SizedStorageContainer implements Container {
+    public class SizedStorageContainer implements CustomStorageContainer {
         private final SizedStorage storage;
+        private final Player owner;
 
-        private SizedStorageContainer(SizedStorage storage) {
+        private SizedStorageContainer(SizedStorage storage, Player owner) {
             this.storage = storage;
+            this.owner = owner;
         }
 
         @Override
@@ -164,7 +168,7 @@ public class SizedStorage extends CustomStorage implements Clearable {
 
         @Override
         public ItemStack getItem(int slot) {
-            return storage.getStack(slot);
+            return contents.get(slot);
         }
 
         @Override
@@ -198,8 +202,13 @@ public class SizedStorage extends CustomStorage implements Clearable {
         }
 
         @Override
-        public int getMaxStackSize() {
-            return 1 << 10;
+        public boolean canPlaceItem(int slot, ItemStack stack) {
+            return storage.canInsert(stack);
+        }
+
+        @Override
+        public boolean isActive() {
+            return owner.getItemBySlot(EquipmentSlot.LEGS).is(BBItems.BUNDLE_BELT);
         }
     }
 }

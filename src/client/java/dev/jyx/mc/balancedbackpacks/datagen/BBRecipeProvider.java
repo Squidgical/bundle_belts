@@ -49,6 +49,7 @@ public class BBRecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 HolderLookup.RegistryLookup<Item> il = registries.lookupOrThrow(Registries.ITEM);
                 backpack(il);
+                bundleBelt(il);
             }
 
             private void backpack(HolderLookup.RegistryLookup<Item> il) {
@@ -96,6 +97,43 @@ public class BBRecipeProvider extends FabricRecipeProvider {
                     }
                 }
                 dyedItem(BBItems.BACKPACK, "backpack_dye");
+            }
+
+            private void bundleBelt(HolderLookup.RegistryLookup<Item> il) {
+                for (Item nugget : List
+                    .of(Items.IRON_NUGGET, Items.GOLD_NUGGET, Items.COPPER_NUGGET)) {
+                    ShapedRecipePattern pattern = ShapedRecipePattern.of(
+                        Objects.requireNonNull(
+                            Map.<Character, Ingredient>ofEntries(
+                                Map.entry('S', Ingredient.of(Items.STRING)),
+                                Map.entry('#', Ingredient.of(Items.LEATHER)),
+                                Map.entry('.', Ingredient.of(nugget))
+                            )
+                        ),
+                        new String[] { "###", "# #", "S.S" }
+                    );
+                    ItemStackTemplate result = new ItemStackTemplate(
+                        BBItems.BUNDLE_BELT,
+                        DataComponentPatch.builder().set(BBComponents.NUGGET_METAL, nugget).build()
+                    );
+                    ShapedRecipe recipe = new ShapedRecipe(
+                        RecipeBuilder.createCraftingCommonInfo(true),
+                        RecipeBuilder.createCraftingBookInfo(RecipeCategory.TOOLS, "bundle_belt"),
+                        pattern,
+                        result
+                    );
+                    output.accept(
+                        ResourceKey.create(
+                            Registries.RECIPE,
+                            BBMod.id(
+                                "bundle_belt_" + BuiltInRegistries.ITEM.getKey(nugget).getPath()
+                            )
+                        ),
+                        recipe,
+                        null
+                    );
+                }
+                dyedItem(BBItems.BUNDLE_BELT, "bundle_belt_dye");
             }
         };
     }

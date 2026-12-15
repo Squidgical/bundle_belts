@@ -11,4 +11,5 @@ public class BBItemIds {
 	}
 
 	public static final ResourceKey<Item> BACKPACK = create("backpack");
+	public static final ResourceKey<Item> BUNDLE_BELT = create("bundle_belt");
 }

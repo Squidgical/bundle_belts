@@ -2,6 +2,8 @@ package dev.jyx.mc.balancedbackpacks.inventory;
 
 import java.util.List;
 
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 @org.jspecify.annotations.NullMarked
@@ -14,7 +16,7 @@ public abstract class CustomStorage {
 
     public abstract int size();
 
-    public abstract ItemStack getStack(int slot);
+    public abstract ItemStack peekStack(int slot);
 
     public abstract ItemStack add(ItemStack stack);
 
@@ -31,4 +33,10 @@ public abstract class CustomStorage {
     public abstract boolean canInsert(ItemStack stack);
 
     public abstract List<ItemStack> contents();
+
+    public abstract CustomStorageContainer getContainer(Player owner);
+
+    public interface CustomStorageContainer extends Container {
+        public boolean isActive();
+    }
 }
