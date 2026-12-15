@@ -2,7 +2,6 @@ package dev.jyx.mc.balancedbackpacks.inventory;
 
 import org.jspecify.annotations.Nullable;
 
-import dev.jyx.mc.balancedbackpacks.inventory.CustomStorage.CustomStorageContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 

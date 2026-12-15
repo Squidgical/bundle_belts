@@ -64,7 +64,7 @@ What's left
   - [ ] Behavior
     - [x] extend player inventory with dynamically placed backpack contents UI widget(s)
     - [x] implement basic storage functionality
-    - [ ] prevent item from being unequipped when storage is not empty (virtual curse of binding)
+    - [x] prevent item from being unequipped when storage is not empty (virtual curse of binding)
     - [ ] hide storage UI when backpack not equipped
     - [ ] implement storage area for potions (dynamic slots like a bundle, permits 16 potions total)
     - [ ] second storage area for enchanted books (dynamic slots like a bundle, permits 16 enchanted
@@ -90,7 +90,7 @@ What's left
   - [ ] Behavior
     - [x] extend player inventory with dynamically placed belt contents UI widget
     - [x] implement bundle-only slots (9)
-    - [ ] prevent item from being unequipped when storage is not empty (virtual curse of binding)
+    - [x] prevent item from being unequipped when storage is not empty (virtual curse of binding)
     - [ ] implement on death behavior: drop all items in storage (use native hook to ensure curse of
           vanishing compatibility)
 - [ ] Tool Belt

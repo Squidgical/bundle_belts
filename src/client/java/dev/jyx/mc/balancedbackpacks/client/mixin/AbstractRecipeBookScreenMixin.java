@@ -5,7 +5,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import dev.jyx.mc.balancedbackpacks.BBMod;
 import dev.jyx.mc.balancedbackpacks.inventory.BackpackSlot;
 import dev.jyx.mc.balancedbackpacks.inventory.BundleBeltSlot;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -30,7 +29,6 @@ public abstract class AbstractRecipeBookScreenMixin<T extends AbstractContainerM
         final int yo,
         CallbackInfoReturnable<Boolean> cir
     ) {
-        BBMod.LOGGER.info("hasClickedOutside -> " + cir.getReturnValue());
         final double lx = mx - xo;
         final double ly = my - yo;
         for (Slot slot : this.menu.slots)

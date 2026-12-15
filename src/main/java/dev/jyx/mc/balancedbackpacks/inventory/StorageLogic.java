@@ -9,6 +9,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.mojang.serialization.Codec;
 
+import dev.jyx.mc.balancedbackpacks.BBItems;
 import dev.jyx.mc.balancedbackpacks.BBMod;
 import dev.jyx.mc.balancedbackpacks.util.BB;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -20,6 +21,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -81,7 +83,12 @@ public class StorageLogic {
                 "backpack_general",
                 rule -> SizedStorage.fromRule(rule),
                 (storage, index, stack) -> storage.setStack(index, stack),
-                new StorageRule(null, 0, 9)
+                new StorageRule(
+                    null,
+                    0,
+                    9,
+                    owner -> owner.getItemBySlot(EquipmentSlot.CHEST).is(BBItems.BACKPACK)
+                )
             );
         return player.getAttachedOrCreate(it);
     }
@@ -105,7 +112,8 @@ public class StorageLogic {
                             Items.LINGERING_POTION
                         ).build(),
                     64,
-                    0
+                    0,
+                    owner -> owner.getItemBySlot(EquipmentSlot.CHEST).is(BBItems.BACKPACK)
                 )
             );
         return player.getAttachedOrCreate(it);
@@ -125,7 +133,8 @@ public class StorageLogic {
                     ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Items.ENCHANTED_BOOK)
                         .build(),
                     16,
-                    0
+                    0,
+                    owner -> owner.getItemBySlot(EquipmentSlot.CHEST).is(BBItems.BACKPACK)
                 )
             );
         return player.getAttachedOrCreate(it);
@@ -145,7 +154,8 @@ public class StorageLogic {
                     ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, ItemRegistry.MAP_BOOK)
                         .build(),
                     0,
-                    1
+                    1,
+                    owner -> owner.getItemBySlot(EquipmentSlot.CHEST).is(BBItems.BACKPACK)
                 )
             );
         return player.getAttachedOrCreate(it);
@@ -164,7 +174,8 @@ public class StorageLogic {
                 new StorageRule(
                     ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Items.CLOCK).build(),
                     0,
-                    1
+                    1,
+                    owner -> owner.getItemBySlot(EquipmentSlot.CHEST).is(BBItems.BACKPACK)
                 )
             );
         return player.getAttachedOrCreate(it);
@@ -184,7 +195,8 @@ public class StorageLogic {
                     ItemPredicate.Builder.item()
                         .of(BuiltInRegistries.ITEM, Items.COMPASS, Items.RECOVERY_COMPASS).build(),
                     0,
-                    1
+                    1,
+                    owner -> owner.getItemBySlot(EquipmentSlot.CHEST).is(BBItems.BACKPACK)
                 )
             );
         return player.getAttachedOrCreate(it);
@@ -204,7 +216,8 @@ public class StorageLogic {
                     ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, ItemTags.BUNDLES)
                         .build(),
                     0,
-                    9
+                    9,
+                    owner -> owner.getItemBySlot(EquipmentSlot.LEGS).is(BBItems.BUNDLE_BELT)
                 )
             );
         return player.getAttachedOrCreate(it);

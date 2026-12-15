@@ -2,16 +2,15 @@ package dev.jyx.mc.balancedbackpacks.inventory;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import dev.jyx.mc.balancedbackpacks.BBItems;
 import dev.jyx.mc.balancedbackpacks.util.BB;
 import dev.jyx.mc.balancedbackpacks.util.FixedList;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.world.Clearable;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -19,14 +18,20 @@ import net.minecraft.world.item.ItemStack;
 public class SizedStorage extends CustomStorage implements Clearable {
     private final ItemPredicate allowed;
     private final FixedList<@NonNull ItemStack> contents;
+    private final Function<Player, Boolean> active;
 
-    public SizedStorage(@Nullable ItemPredicate allowed, int fixedSlots) {
+    public SizedStorage(
+        @Nullable ItemPredicate allowed,
+        int fixedSlots,
+        Function<Player, Boolean> active
+    ) {
         this.allowed = BB.nullCoalesce(allowed, ItemPredicate.Builder.item().build());
         this.contents = new FixedList<@NonNull ItemStack>(fixedSlots, ItemStack.EMPTY);
+        this.active = active;
     }
 
     public static SizedStorage fromRule(StorageRule rule) {
-        return new SizedStorage(rule.allowed(), rule.fixedSlots());
+        return new SizedStorage(rule.allowed(), rule.fixedSlots(), rule.active());
     }
 
     public ItemStack setStack(int slot, ItemStack stack) {
@@ -41,8 +46,8 @@ public class SizedStorage extends CustomStorage implements Clearable {
     }
 
     @Override
-    public ItemStack peekStack(int slot) {
-        return contents.get(slot).copy();
+    public ItemStack getItem(int slot) {
+        return contents.get(slot);
     }
 
     @Override
@@ -136,79 +141,9 @@ public class SizedStorage extends CustomStorage implements Clearable {
         contents.clear();
     }
 
-    private @Nullable SizedStorageContainer container;
-
     @Override
-    public SizedStorageContainer getContainer(Player owner) {
-        if (container == null) {
-            container = new SizedStorageContainer(this, owner);
-            return container;
-        }
-        return container;
+    public boolean isActive(Player owner) {
+        return active.apply(owner);
     }
 
-    public class SizedStorageContainer implements CustomStorageContainer {
-        private final SizedStorage storage;
-        private final Player owner;
-
-        private SizedStorageContainer(SizedStorage storage, Player owner) {
-            this.storage = storage;
-            this.owner = owner;
-        }
-
-        @Override
-        public void clearContent() {
-            storage.clearContent();
-        }
-
-        @Override
-        public int getContainerSize() {
-            return storage.size();
-        }
-
-        @Override
-        public ItemStack getItem(int slot) {
-            return contents.get(slot);
-        }
-
-        @Override
-        public boolean isEmpty() {
-            return storage.isEmpty();
-        }
-
-        @Override
-        public ItemStack removeItem(int slot, int count) {
-            return storage.removeStack(slot, count);
-        }
-
-        @Override
-        public ItemStack removeItemNoUpdate(int slot) {
-            return storage.removeStack(slot);
-        }
-
-        @Override
-        public void setChanged() {
-            // noop
-        }
-
-        @Override
-        public void setItem(int slot, ItemStack itemStack) {
-            storage.setStack(slot, itemStack);
-        }
-
-        @Override
-        public boolean stillValid(Player player) {
-            return true;
-        }
-
-        @Override
-        public boolean canPlaceItem(int slot, ItemStack stack) {
-            return storage.canInsert(stack);
-        }
-
-        @Override
-        public boolean isActive() {
-            return owner.getItemBySlot(EquipmentSlot.LEGS).is(BBItems.BUNDLE_BELT);
-        }
-    }
 }

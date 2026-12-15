@@ -5,7 +5,10 @@ import java.util.function.Consumer;
 import org.jspecify.annotations.Nullable;
 
 import dev.jyx.mc.balancedbackpacks.BBComponents;
+import dev.jyx.mc.balancedbackpacks.inventory.SizedStorage;
+import dev.jyx.mc.balancedbackpacks.inventory.StorageLogic;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -32,5 +35,10 @@ public class BundleBelt extends Item {
                 Component.literal("Buckle: " + nugget.getName(new ItemStack(nugget)).getString())
             );
         }
+    }
+
+    public boolean canUnequip(Player player) {
+        final SizedStorage bundleBelt = StorageLogic.bundleBelt(player);
+        return bundleBelt.isEmpty();
     }
 }

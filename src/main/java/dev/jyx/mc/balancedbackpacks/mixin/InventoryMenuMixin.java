@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import dev.jyx.mc.balancedbackpacks.inventory.BackpackSlot;
 import dev.jyx.mc.balancedbackpacks.inventory.BundleBeltSlot;
-import dev.jyx.mc.balancedbackpacks.inventory.SizedStorage.SizedStorageContainer;
+import dev.jyx.mc.balancedbackpacks.inventory.SizedStorageContainer;
 import dev.jyx.mc.balancedbackpacks.inventory.StorageLogic;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -36,8 +36,10 @@ public abstract class InventoryMenuMixin extends AbstractCraftingMenu {
     }
 
     private void backpackSlots(@NonNull Player owner) {
-        final SizedStorageContainer general = StorageLogic.backpackGeneral(owner)
-            .getContainer(owner);
+        final SizedStorageContainer general = new SizedStorageContainer(
+            StorageLogic::backpackGeneral,
+            owner
+        );
         final int gap = 18;
         final int offset = gap + 10;
         final int left = 152 + offset;
@@ -47,18 +49,28 @@ public abstract class InventoryMenuMixin extends AbstractCraftingMenu {
             for (int x = 0; x < 3; x++)
                 addSlot(new BackpackSlot(general, slot++, left + x * gap, top + y * gap));
         final int hotbarAlignedTop = top + 58;
-        final SizedStorageContainer mapBook = StorageLogic.backpackMapBook(owner)
-            .getContainer(owner);
+        final SizedStorageContainer mapBook = new SizedStorageContainer(
+            StorageLogic::backpackMapBook,
+            owner
+        );
         addSlot(new BackpackSlot(mapBook, 0, left /* + 0 * gap */, hotbarAlignedTop));
-        final SizedStorageContainer clock = StorageLogic.backpackClock(owner).getContainer(owner);
+        final SizedStorageContainer clock = new SizedStorageContainer(
+            StorageLogic::backpackClock,
+            owner
+        );
         addSlot(new BackpackSlot(clock, 0, left + /* 1 * */ gap, hotbarAlignedTop));
-        final SizedStorageContainer compass = StorageLogic.backpackCompass(owner)
-            .getContainer(owner);
+        final SizedStorageContainer compass = new SizedStorageContainer(
+            StorageLogic::backpackCompass,
+            owner
+        );
         addSlot(new BackpackSlot(compass, 0, left + 2 * gap, hotbarAlignedTop));
     }
 
     private void bundleBeltSlots(@NonNull Player owner) {
-        final SizedStorageContainer bundleBelt = StorageLogic.bundleBelt(owner).getContainer(owner);
+        final SizedStorageContainer bundleBelt = new SizedStorageContainer(
+            StorageLogic::bundleBelt,
+            owner
+        );
         final int gap = 18;
         final int offset = gap + 10;
         final int hotbarAlignedTop = 84 + 58;

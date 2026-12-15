@@ -2,12 +2,16 @@ package dev.jyx.mc.balancedbackpacks.inventory;
 
 import java.util.List;
 
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 @org.jspecify.annotations.NullMarked
 public abstract class CustomStorage {
+    @FunctionalInterface
+    public interface StorageLookup<S extends CustomStorage> {
+        S get(Player owner);
+    }
+
     protected ItemStack makeStackSafe(ItemStack stack) {
         if (stack.isEmpty())
             return ItemStack.EMPTY;
@@ -16,7 +20,7 @@ public abstract class CustomStorage {
 
     public abstract int size();
 
-    public abstract ItemStack peekStack(int slot);
+    public abstract ItemStack getItem(int slot);
 
     public abstract ItemStack add(ItemStack stack);
 
@@ -34,9 +38,5 @@ public abstract class CustomStorage {
 
     public abstract List<ItemStack> contents();
 
-    public abstract CustomStorageContainer getContainer(Player owner);
-
-    public interface CustomStorageContainer extends Container {
-        public boolean isActive();
-    }
+    public abstract boolean isActive(Player owner);
 }

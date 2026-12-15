@@ -1,6 +1,11 @@
 package dev.jyx.mc.balancedbackpacks.inventory;
 
+import java.util.function.Function;
+
+import org.jspecify.annotations.Nullable;
+
 import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.world.entity.player.Player;
 
 /**
  * Rules for custom storage
@@ -11,5 +16,11 @@ import net.minecraft.advancements.predicates.ItemPredicate;
  * @param maxCapacity
  * @param fixedSlots
  */
-public record StorageRule(ItemPredicate allowed, int maxCapacity, int fixedSlots) {
+@org.jspecify.annotations.NullMarked
+public record StorageRule(
+    @Nullable ItemPredicate allowed,
+    int maxCapacity,
+    int fixedSlots,
+    Function<Player, Boolean> active
+) {
 }
