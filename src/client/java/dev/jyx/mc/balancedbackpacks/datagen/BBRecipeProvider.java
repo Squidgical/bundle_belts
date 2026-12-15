@@ -11,6 +11,7 @@ import dev.jyx.mc.balancedbackpacks.BBMod;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +19,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
@@ -79,21 +81,25 @@ public class BBRecipeProvider extends FabricRecipeProvider {
                             pattern,
                             result
                         );
-                        output
-                            .accept(
-                                ResourceKey
-                                    .create(
-                                        Registries.RECIPE,
-                                        BBMod
-                                            .id(
-                                                "backpack_" + color.getName() + "_"
-                                                    + BuiltInRegistries.ITEM.getKey(nugget)
-                                                        .getPath()
-                                            )
-                                    ),
-                                recipe,
-                                null
-                            );
+                        ResourceKey<Recipe<?>> key = ResourceKey.create(
+                            Registries.RECIPE,
+                            BBMod.id(
+                                "backpack_" + color.getName() + "_"
+                                    + BuiltInRegistries.ITEM.getKey(nugget).getPath()
+                            )
+                        );
+                        var criteria = new RecipeUnlockAdvancementBuilder();
+                        criteria.unlockedBy(
+                            "twisting_vines_unlock_backpack",
+                            this.has(Items.TWISTING_VINES)
+                        );
+                        criteria.unlockedBy(
+                            "bundle_belt_unlock_backpack",
+                            this.has(BBItems.BUNDLE_BELT)
+                        );
+                        AdvancementHolder advancement = criteria
+                            .build(output, key, RecipeCategory.TOOLS);
+                        output.accept(key, recipe, advancement);
                     }
                 }
                 dyedItem(BBItems.BACKPACK, "backpack_dye");
@@ -122,16 +128,15 @@ public class BBRecipeProvider extends FabricRecipeProvider {
                         pattern,
                         result
                     );
-                    output.accept(
-                        ResourceKey.create(
-                            Registries.RECIPE,
-                            BBMod.id(
-                                "bundle_belt_" + BuiltInRegistries.ITEM.getKey(nugget).getPath()
-                            )
-                        ),
-                        recipe,
-                        null
+                    ResourceKey<Recipe<?>> key = ResourceKey.create(
+                        Registries.RECIPE,
+                        BBMod.id("bundle_belt_" + BuiltInRegistries.ITEM.getKey(nugget).getPath())
                     );
+                    var criteria = new RecipeUnlockAdvancementBuilder();
+                    criteria.unlockedBy("bundle_unlock_bundle_belt", this.has(Items.BUNDLE));
+                    AdvancementHolder advancement = criteria
+                        .build(output, key, RecipeCategory.TOOLS);
+                    output.accept(key, recipe, advancement);
                 }
                 dyedItem(BBItems.BUNDLE_BELT, "bundle_belt_dye");
             }
