@@ -6,11 +6,6 @@ Not affiliated with [Green_Jab](https://www.youtube.com/@GreenJab), creator of
 
 ---
 
-This mod is intended for use with Jab's Fixed MC. It should work without Jab's Fixed, but some of
-its features may not make sense.
-
----
-
 This mod was developed according to the AI:R policy from the
 [0rwx AI use specification](https://0rwx.com/). This means AI tools have been given **read-only
 access** to the project, but all code has been written by hand.
