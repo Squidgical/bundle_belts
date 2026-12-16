@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "humanoid_leggings": [
+      {
+        "dyeable": { "color_when_undyed": -6265536 },
+        "texture": "bundle_belts:bundle_belt"
+      }
+    ]
+  }
+}

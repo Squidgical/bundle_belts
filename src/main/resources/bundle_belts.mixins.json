@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.jyx.mc.bundlebelts.mixin",
+  "mixins": [
+    "InventoryMenuMixin",
+    "ArmorSlotMixin",
+    "EquippableMixin",
+    "PlayerMixin",
+    "ItemEntityAccessor",
+    "InventoryMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

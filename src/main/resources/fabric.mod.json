@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "id": "balanced_backpacks",
+  "id": "bundle_belts",
   "version": "${version}",
   "name": "Fixed Addon Balanced Backpacks",
   "description": "Blank Fabric scaffold for Fixed Addon Balanced Backpacks.",
   "license": "CC0-1.0",
-  "icon": "assets/balanced_backpacks/icon.png",
+  "icon": "assets/bundle_belts/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.jyx.mc.balancedbackpacks.BBMod"],
-    "client": ["dev.jyx.mc.balancedbackpacks.client.BBClient"],
-    "fabric-datagen": ["dev.jyx.mc.balancedbackpacks.datagen.BBDataGenerator"]
+    "main": ["dev.jyx.mc.bundlebelts.BBMod"],
+    "client": ["dev.jyx.mc.bundlebelts.client.BBClient"],
+    "fabric-datagen": ["dev.jyx.mc.bundlebelts.datagen.BBDataGenerator"]
   },
   "depends": {
     "fabricloader": ">=0.20.1",
@@ -20,7 +20,7 @@
     "fixedminecraft": ">=26.3-v4"
   },
   "mixins": [
-    { "config": "balanced_backpacks.mixins.json", "environment": "*" },
-    { "config": "balanced_backpacks.client.mixins.json", "environment": "client" }
+    { "config": "bundle_belts.mixins.json", "environment": "*" },
+    { "config": "bundle_belts.client.mixins.json", "environment": "client" }
   ]
 }

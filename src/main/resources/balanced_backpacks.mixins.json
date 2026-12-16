@@ -1,6 +1,0 @@
-{
-  "required": true,
-  "package": "dev.jyx.mc.balancedbackpacks.mixin",
-  "mixins": ["InventoryMenuMixin", "ArmorSlotMixin", "EquippableMixin"],
-  "injectors": { "defaultRequire": 1 }
-}

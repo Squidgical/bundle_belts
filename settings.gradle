@@ -10,4 +10,4 @@ pluginManagement {
 }
 
 // Should match your modid
-rootProject.name = 'balanced_backpacks'
+rootProject.name = 'bundle_belts'

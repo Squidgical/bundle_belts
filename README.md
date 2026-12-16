@@ -1,4 +1,4 @@
-# Balanced Backpacks - A Jab's Fixed Addon
+# Bundle Belts - A Jab's Fixed Addon
 
 Not affiliated with [Green_Jab](https://www.youtube.com/@GreenJab), creator of
 [Jab's Fixed Minecraft](https://modrinth.com/mod/jabs-fixed-minecraft). Go
@@ -39,8 +39,8 @@ and `src/client`.
 ./gradlew runClient
 ```
 
-Mod ID: `balanced_backpacks`\
-Java package: `dev.jyx.mc.balancedbackpacks`
+Mod ID: `bundle_belts`\
+Java package: `dev.jyx.mc.bundlebelts`
 
 ## License
 
@@ -50,54 +50,20 @@ Java package: `dev.jyx.mc.balancedbackpacks`
 
 What's left
 
-- [ ] Backpacks
-  - [x] Existence
-    - [x] register item
-    - [x] enable equipping in chest slot
-    - [x] define crafting recipe (gate behind entering midgame, eg nether materials)
-    - [x] add shapeless dyeing recipes
-  - [ ] Appearance
-    - [x] create backpack model and texture
-    - [x] make the model look like a backpack
-    - [ ] make the texture look like a backpack
-    - [ ] add dye coloring textures
-  - [ ] Behavior
-    - [x] extend player inventory with dynamically placed backpack contents UI widget(s)
-    - [x] implement basic storage functionality
-    - [x] prevent item from being unequipped when storage is not empty (virtual curse of binding)
-    - [ ] hide storage UI when backpack not equipped
-    - [ ] implement storage area for potions (dynamic slots like a bundle, permits 16 potions total)
-    - [ ] second storage area for enchanted books (dynamic slots like a bundle, permits 16 enchanted
-          books total)
-    - [x] implement compass/recovery compass slot
-    - [x] implement clock slot
-    - [x] implement map book slot
-    - [ ] implement on death behavior: drop all items in storage (use native hook to ensure curse of
-          vanishing compatibility)
-      - should there be an 'echo backpack' which stays in the inventory?
-        - should it retain all storage content, or only some? none?
-        - how should it interact with curse of vanishing items in storage?
-    - [ ] make bundle provide armor equal to iron chestplate, only for attacks from behind
-    - [ ] instead of item durability, have an X% chance to drop an item out of the backpack storage
-- [ ] Bundle Belt
+- [x] Bundle Belt
   - [x] Existence
     - [x] register item
     - [x] enable equipping in legs slot
     - [x] define crafting recipe
   - [ ] Appearance
-    - [ ] create belt model & texture
-    - [ ] dynamic addition of bundle items to belt model based on belt storage use
-  - [ ] Behavior
+    - [ ] create belt model & texture (dye color dynamic)
+      - [x] model
+      - [ ] texture (there's a really awful one)
+  - [x] Behavior
     - [x] extend player inventory with dynamically placed belt contents UI widget
-    - [x] implement bundle-only slots (9)
+    - [x] implement bundle-only slots (6)
+    - [x] implement compass slot
+    - [x] implement map book slot
+    - [x] implement clock slot
     - [x] prevent item from being unequipped when storage is not empty (virtual curse of binding)
-    - [ ] implement on death behavior: drop all items in storage (use native hook to ensure curse of
-          vanishing compatibility)
-- [ ] Tool Belt
-  - slots hold tools
-  - has an auto-swap functionality
-    - should have delay, maybe 15 ticks before correct tool equipped?
-    - should require empty offhand, maybe 'animate'; move correct tool from belt -> offhand, swap
-      hands, move wrong tool from offhand -> belt, something to do during the delay
-    - perhaps a distinct late-game 'Tool Belt' item could have this functionality instead, as the
-      bundle belt is intended to be accessible in early game
+    - [x] implement on death behavior

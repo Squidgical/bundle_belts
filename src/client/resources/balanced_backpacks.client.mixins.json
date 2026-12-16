@@ -1,6 +1,0 @@
-{
-  "required": true,
-  "package": "dev.jyx.mc.balancedbackpacks.client.mixin",
-  "client": ["AvatarRendererMixin", "AbstractRecipeBookScreenMixin"],
-  "injectors": { "defaultRequire": 1 }
-}

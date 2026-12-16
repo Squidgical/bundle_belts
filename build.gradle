@@ -16,7 +16,7 @@ loom {
     splitEnvironmentSourceSets()
 
     mods {
-        "balanced_backpacks" {
+        "bundle_belts" {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }
@@ -93,7 +93,7 @@ tasks.named("runDatagen") {
         config.text = '''{
             "version": 1,
             "overrides": {
-                "balanced_backpacks": {
+                "bundle_belts": {
                     "-depends": {
                         "fixedminecraft": ""
                     }
