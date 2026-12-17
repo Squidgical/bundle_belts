@@ -94,7 +94,7 @@ public class StorageLogic {
                         .build(),
                     0,
                     1,
-                    owner -> owner.getItemBySlot(EquipmentSlot.LEGS)
+                    owner -> !owner.isCreative() && owner.getItemBySlot(EquipmentSlot.LEGS)
                         .is(BBItems.BUNDLE_BELT)
                 )
             );
@@ -117,7 +117,7 @@ public class StorageLogic {
                         .build(),
                     0,
                     1,
-                    owner -> owner.getItemBySlot(EquipmentSlot.LEGS)
+                    owner -> !owner.isCreative() && owner.getItemBySlot(EquipmentSlot.LEGS)
                         .is(BBItems.BUNDLE_BELT)
                 )
             );
@@ -140,7 +140,7 @@ public class StorageLogic {
                         .build(),
                     0,
                     1,
-                    owner -> owner.getItemBySlot(EquipmentSlot.LEGS)
+                    owner -> !owner.isCreative() && owner.getItemBySlot(EquipmentSlot.LEGS)
                         .is(BBItems.BUNDLE_BELT)
                 )
             );
@@ -163,7 +163,7 @@ public class StorageLogic {
                         .build(),
                     0,
                     6,
-                    owner -> owner.getItemBySlot(EquipmentSlot.LEGS)
+                    owner -> !owner.isCreative() && owner.getItemBySlot(EquipmentSlot.LEGS)
                         .is(BBItems.BUNDLE_BELT)
                 )
             );

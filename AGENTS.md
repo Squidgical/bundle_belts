@@ -11,3 +11,5 @@ This means all agentic tools;
    conflict with rule 2
 5. SHALL otherwise assist the user in any way which complies with AI:R and does not conflict with
    rules 1 through 4
+
+Provide actionable advice, not blunt criticism.

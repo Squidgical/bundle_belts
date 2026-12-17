@@ -2,7 +2,7 @@
   "required": true,
   "package": "dev.jyx.mc.bundlebelts.mixin",
   "mixins": [
-    "InventoryMenuMixin",
+    "AbstractContainerMenuMixin",
     "ArmorSlotMixin",
     "EquippableMixin",
     "PlayerMixin",

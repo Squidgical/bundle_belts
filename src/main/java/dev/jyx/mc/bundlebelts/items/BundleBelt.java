@@ -32,7 +32,10 @@ public class BundleBelt extends Item {
         Item nugget = stack.get(BBComponents.NUGGET_METAL);
         if (nugget != null) {
             tooltip.accept(
-                Component.literal("Buckle: " + nugget.getName(new ItemStack(nugget)).getString())
+                Component.literal(
+                    "Buckle: " + nugget.getName(new ItemStack(nugget))
+                        .getString()
+                )
             );
         }
     }

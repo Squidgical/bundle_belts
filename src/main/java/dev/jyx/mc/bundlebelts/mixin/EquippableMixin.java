@@ -31,12 +31,12 @@ public abstract class EquippableMixin {
         final Player player,
         CallbackInfoReturnable<InteractionResult> cir
     ) {
-        if (!player.canUseSlot(this.slot) || !this.canBeEquippedBy(player.typeHolder())) {
+        if (!player.canUseSlot(this.slot) || !this.canBeEquippedBy(player.typeHolder()))
             return;
-        }
         if (player.getItemBySlot(this.slot)
             .getItem() instanceof BundleBelt bb && !bb.canUnequip(player)) {
-            cir.setReturnValue(InteractionResult.FAIL);
+            if (!player.isCreative())
+                cir.setReturnValue(InteractionResult.FAIL);
             return;
         }
     }
